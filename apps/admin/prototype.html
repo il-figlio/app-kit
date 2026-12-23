@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>App Kit · Console</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#fff, #191919);
+      --paper: light-dark(#f7f7f4, #20201f);
+      --ink: light-dark(#242420, #eeeeea);
+      --sub: light-dark(#676761, #aaa9a2);
+      --line: light-dark(#e6e6e0, #383837);
+      --hover: light-dark(#ecece7, #333331);
+      --brand: light-dark(#cf4519, #ff9068);
+      --alert: light-dark(#ae3919, #ff9676);
+      --wash: light-dark(#fff2e9, #42281c);
+      --ok: light-dark(#287455, #79dbaf);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font:
+        14px/1.5 -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    }
+    button,
+    a,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    a,
+    select {
+      cursor: pointer;
+    }
+    button,
+    a,
+    .flex,
+    header,
+    footer,
+    .title,
+    .identity,
+    .tools,
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    a {
+      text-decoration: none;
+    }
+    button,
+    select,
+    input {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 12px;
+      min-height: 37px;
+    }
+    button:hover,
+    a:hover,
+    nav [aria-current],
+    .chosen {
+      background: var(--hover);
+    }
+    :focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+    button.primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      font-weight: 550;
+    }
+    button.primary:hover {
+      opacity: 0.84;
+    }
+    .plain {
+      background: none;
+      border: 0;
+      padding: 6px;
+    }
+    .spacer {
+      flex: 1;
+    }
+    .muted,
+    small,
+    .label {
+      color: var(--sub);
+    }
+    small {
+      font-size: 12px;
+    }
+    svg {
+      flex: none;
+      vertical-align: middle;
+    }
+    .label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+    }
+    aside {
+      position: fixed;
+      inset: 0 auto 0 0;
+      background: var(--paper);
+      border-right: 1px solid var(--line);
+      width: 208px;
+      padding: 24px 14px;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand {
+      font-size: 19px;
+      letter-spacing: -0.7px;
+      font-weight: 670;
+      padding: 0 10px;
+    }
+    .brand svg {
+      color: var(--brand);
+    }
+    nav .label {
+      margin: 33px 12px 9px;
+    }
+    nav a {
+      padding: 9px 12px;
+      border-radius: 7px;
+      margin: 2px 0;
+      color: var(--sub);
+      font-weight: 500;
+    }
+    nav [aria-current] {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    aside footer {
+      border-top: 1px solid var(--line);
+      padding: 18px 7px 0;
+    }
+    main {
+      margin-left: 208px;
+    }
+    header {
+      height: 68px;
+      padding: 0 4%;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    header .muted {
+      margin: 0 3px;
+    }
+    .demo {
+      font:
+        11px ui-monospace,
+        monospace;
+      background: var(--paper);
+      padding: 4px 7px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+    }
+    section {
+      padding: 36px 5% 50px;
+      max-width: 1350px;
+      margin: auto;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 30px;
+      letter-spacing: -1.1px;
+      font-weight: 640;
+    }
+    h2 {
+      font-size: 21px;
+      letter-spacing: -0.5px;
+    }
+    h3 {
+      font-size: 15px;
+    }
+    p {
+      color: var(--sub);
+      margin: 6px 0 14px;
+    }
+    .title {
+      justify-content: space-between;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 24px 0 30px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .stats button {
+      position: relative;
+      display: block;
+      text-align: left;
+      border: 0;
+      border-radius: 0;
+      border-right: 1px solid var(--line);
+      padding: 16px 20px;
+      font-size: 13px;
+      color: var(--sub);
+    }
+    .stats button:last-child {
+      border: 0;
+    }
+    .stats b {
+      display: block;
+      font-size: 27px;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-top: 6px;
+      font-weight: 560;
+      font-variant-numeric: tabular-nums;
+    }
+    .stats [aria-pressed="true"] {
+      background: var(--paper);
+      box-shadow: inset 0 -2px var(--brand);
+    }
+    .stats .warn b,
+    .warn {
+      color: var(--alert);
+    }
+    .tools {
+      margin: 20px 0 13px;
+      flex-wrap: wrap;
+    }
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0 10px;
+      color: var(--sub);
+      width: min(285px, 100%);
+    }
+    .search input {
+      border: 0;
+      padding: 6px;
+      width: 100%;
+      min-width: 0;
+      color: var(--ink);
+    }
+    .row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(220px, 2fr) 1fr 1.1fr 1fr 16px;
+      align-items: center;
+      text-align: left;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      padding: 14px 12px;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .row.head {
+      background: var(--paper);
+      color: var(--sub);
+      font-size: 12px;
+      padding: 10px 12px;
+      border-radius: 7px 7px 0 0;
+      font-weight: 500;
+    }
+    .identity {
+      gap: 12px;
+      min-width: 0;
+    }
+    .identity span {
+      min-width: 0;
+    }
+    .identity b,
+    .identity small {
+      display: block;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .identity b {
+      font-size: 14px;
+      font-weight: 560;
+    }
+    .avatar {
+      border-radius: 9px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      width: fit-content;
+    }
+    .badge:before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--ok);
+      border-radius: 50%;
+    }
+    .badge.Limited:before,
+    .badge.Pending:before {
+      background: var(--brand);
+    }
+    .badge.Suspended:before,
+    .badge.Revoked:before {
+      background: var(--sub);
+    }
+    .compact .row:not(.head) {
+      padding-block: 7px;
+    }
+    .compact .row .avatar {
+      width: 27px;
+      height: 27px;
+    }
+    .empty {
+      text-align: center;
+      padding: 48px 0;
+      color: var(--sub);
+    }
+    .empty button {
+      margin: 12px auto;
+    }
+    footer {
+      justify-content: space-between;
+      margin-top: 16px;
+    }
+    dialog {
+      padding: 24px;
+      width: min(430px, 100%);
+      border: none;
+      color: var(--ink);
+      background: var(--bg);
+      box-shadow: 0 8px 45px #0002;
+      border-radius: 14px;
+    }
+    dialog::backdrop {
+      background: #14151142;
+    }
+    dialog.side {
+      margin: 0 0 0 auto;
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+      max-width: 100%;
+    }
+    dialog .identity {
+      margin: 22px 0;
+    }
+    dialog label {
+      display: block;
+      margin: 15px 0;
+    }
+    dialog input:not([type="checkbox"]),
+    dialog select {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+    }
+    dialog footer {
+      margin-top: 24px;
+    }
+    dialog h3 {
+      margin-top: 25px;
+    }
+    .notice {
+      background: var(--wash);
+      padding: 14px;
+      border-radius: 9px;
+      margin: 18px 0;
+      color: var(--alert);
+    }
+    .notice button {
+      margin-top: 10px;
+    }
+    .pair {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      gap: 10px;
+    }
+    .event {
+      grid-template-columns: 1.4fr 1.3fr 0.8fr 16px;
+    }
+    .chart {
+      display: flex;
+      height: 158px;
+      align-items: end;
+      gap: 5px;
+      padding: 15px 0 0;
+      border-bottom: 1px solid var(--line);
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0 38px,
+        var(--line) 39px
+      );
+    }
+    .chart button {
+      flex: 1;
+      min-height: 4px;
+      padding: 0;
+      border: 0;
+      border-radius: 4px 4px 0 0;
+      background: var(--sub);
+    }
+    .chart button.hot {
+      background: var(--brand);
+    }
+    .chart button:hover {
+      background: var(--ink);
+    }
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 9px;
+      color: var(--bg);
+      background: var(--ink);
+      padding: 11px 16px;
+      z-index: 3;
+    }
+    #toast:empty {
+      display: none;
+    }
+    .check {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .check input {
+      accent-color: var(--brand);
+      min-height: 0;
+    }
+    #reset {
+      font-size: 12px;
+      color: var(--sub);
+    }
+    aside {
+      overflow: auto;
+    }
+    .studio {
+      display: grid;
+      grid-template-columns: minmax(200px, 1fr) minmax(260px, 1.35fr);
+      gap: 32px;
+      margin-top: 28px;
+    }
+    .canvas {
+      background:
+        radial-gradient(var(--line) 1px, transparent 1px) 0 0/14px 14px,
+        var(--paper);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      min-height: 235px;
+    }
+    .canvas svg {
+      width: 150px;
+      height: 150px;
+      border-radius: 28px;
+      box-shadow: 0 10px 24px #0001;
+    }
+    .swatches {
+      display: flex;
+      gap: 9px;
+      margin-block: 12px 24px;
+      flex-wrap: wrap;
+    }
+    .swatches button {
+      width: 34px;
+      min-height: 34px;
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+    }
+    .swatches [aria-pressed="true"] {
+      outline: 2px solid var(--ink);
+    }
+    .studio select {
+      width: 100%;
+      margin: 6px 0 20px;
+    }
+    .preview {
+      background: var(--paper);
+      border-radius: 12px;
+      padding: 20px;
+      align-self: start;
+    }
+    .preview div {
+      padding: 10px 0;
+    }
+    .pair input {
+      accent-color: var(--brand);
+    }
+    .trace {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr 16px;
+      text-align: left;
+      padding: 16px 4px;
+      font-size: 13px;
+    }
+    .trace span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .trace small {
+      display: block;
+    }
+    .meter {
+      height: 6px;
+      background: var(--hover);
+      border-radius: 3px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+    .meter div {
+      background: var(--brand);
+      height: 100%;
+    }
+    @media (max-width: 960px) {
+      nav a {
+        font-size: 13px;
+        padding-inline: 6px;
+      }
+      .studio {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+    @media (max-width: 960px) {
+      aside {
+        width: 166px;
+        padding-inline: 8px;
+      }
+      main {
+        margin-left: 166px;
+      }
+      .row:not(.event) {
+        grid-template-columns: minmax(180px, 2fr) 0.9fr 1fr 14px;
+      }
+      .last {
+        display: none;
+      }
+      .stats button {
+        padding: 14px 10px;
+      }
+      section {
+        padding: 24px 4%;
+      }
+      .tools {
+        gap: 6px;
+      }
+      .search {
+        flex: 1;
+      }
+    }
+    @media (max-width: 740px) {
+      aside {
+        position: static;
+        width: auto;
+        padding: 14px 12px 6px;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      aside footer,
+      nav .label,
+      aside > .spacer,
+      nav a svg {
+        display: none;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin-top: 8px;
+      }
+      nav a {
+        justify-content: center;
+        white-space: nowrap;
+      }
+      nav .spacer {
+        display: none;
+      }
+      .trace {
+        grid-template-columns: 1.3fr 1fr 1fr 16px;
+      }
+      .trace .charge {
+        display: none;
+      }
+      .pair {
+        flex-wrap: wrap;
+      }
+      .studio {
+        margin-top: 10px;
+      }
+      .canvas {
+        min-height: 190px;
+      }
+      .stats button {
+        overflow-wrap: anywhere;
+      }
+      .stats b {
+        font-size: 18px !important;
+      }
+      nav a {
+        font-size: 13px;
+        padding: 8px;
+      }
+      main {
+        margin: 0;
+      }
+      header {
+        height: 46px;
+      }
+      .brand {
+        padding: 0 5px;
+      }
+      #reset {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+      }
+      h1 {
+        font-size: 25px;
+      }
+      .stats {
+        margin: 17px 0;
+      }
+      .stats button {
+        padding: 11px 7px;
+        font-size: 11px;
+      }
+      .stats b {
+        font-size: 23px;
+      }
+      .row:not(.event),
+      .event {
+        grid-template-columns: minmax(0, 1fr) auto 14px;
+        gap: 6px;
+        padding-inline: 4px;
+      }
+      .role,
+      .event .when {
+        display: none;
+      }
+      .identity {
+        gap: 8px;
+      }
+      .tools .spacer {
+        display: none;
+      }
+      .tools button {
+        font-size: 0;
+        gap: 0;
+      }
+      .tools select {
+        max-width: 105px;
+      }
+      .tools input {
+        font-size: 16px;
+      }
+      .title button {
+        font-size: 13px;
+      }
+      .event .identity small {
+        max-width: 42vw;
+      }
+      .event > span:nth-child(2) {
+        max-width: 34vw;
+      }
+      .chart {
+        gap: 2px;
+      }
+      dialog {
+        padding: 20px;
+      }
+      header .muted {
+        margin: 0;
+      }
+      .demo {
+        font-size: 10px;
+      }
+    }
+  </style>
+  <aside>
+    <div class="brand flex">
+      <svg width="27" height="27" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+        <path
+          d="M10 0h8v9h-8zM0 10h9v8H0zm19 0h9v8h-9zm-9 9h8v9h-8zM11 11h6v6h-6z"
+        /></svg
+      >App Kit
+    </div>
+    <nav></nav>
+    <div class="spacer"></div>
+    <button class="plain" id="reset">Reset demo</button>
+    <footer id="owner"></footer>
+  </aside>
+  <main>
+    <header>
+      <b>Studio</b><span class="muted">/</span><span id="crumb"></span
+      ><span class="spacer"></span><span class="demo">Local demo</span>
+    </header>
+    <section id="page"></section>
+  </main>
+  <dialog></dialog>
+  <div id="toast" role="status"></div>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      modal = $("dialog"),
+      page = $("#page");
+    const paths = {
+      People:
+        "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8 M17 4q6 3 0 7 M18 15q5 1 4 6",
+      Invites: "M2 5h20v14H2z M2 6l10 8L22 6",
+      Activity: "M3 6h18M3 12h12M3 18h16",
+      Metrics: "M3 20V9m6 11V4m6 16v-7m6 7V7",
+      Operations: "M2 12h5l3-9 4 18 3-9h5",
+      Identity: "M4 4h16v16H4zM8 9v2m8-2v2M9 15h6",
+      Modules: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 17h7m-3.5-3.5v7",
+      search: "M17 17l5 5 M10 2a8 8 0 1 0 0 16 8 8 0 1 0 0-16",
+      next: "M9 6l6 6-6 6",
+      plus: "M12 4v16M4 12h16",
+      view: "M3 7h5m4 0h9M3 17h10m4 0h4 M8 4v6h4V4z M13 14v6h4v-6z",
+      close: "M6 6l12 12M6 18L18 6",
+    };
+    const icon = (n) =>
+      `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[n]}"/></svg>`;
+    const esc = (s) =>
+      String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    const modules = [
+      "People",
+      "Invites",
+      "Activity",
+      "Metrics",
+      "Operations",
+      "Identity",
+      "Modules",
+    ];
+    const titles = { Identity: "Identity Studio", Modules: "Module Studio" };
+    let enabled = new Set(modules);
+    const people = [
+      "Mira Chen",
+      "Eli Brooks",
+      "Nora Patel",
+      "Theo Kim",
+      "Jules Park",
+      "Iris Bell",
+      "Sam Rivera",
+      "Ada Wu",
+      "Alex Morgan",
+    ].map((name, id) => ({
+      id,
+      name,
+      email: name.split(" ")[0].toLowerCase() + "@example.test",
+      role: [2, 8].includes(id) ? "Admin" : "Member",
+      status: id === 5 ? "Suspended" : "Active",
+      limited: id === 0,
+      time: [
+        "Just now",
+        "4 min ago",
+        "12 min ago",
+        "36 min ago",
+        "1 hr ago",
+        "Yesterday",
+        "Yesterday",
+        "2 days ago",
+        "Now",
+      ][id],
+    }));
+    const invites = ["Robin", "Lee"].map((name, i) => ({
+      id: 9 + i,
+      name,
+      email: name.toLowerCase() + "@example.test",
+      role: "Member",
+      status: "Pending",
+      time: i ? "2 days left" : "6 days left",
+    }));
+    const events = [
+      ["AI request denied", 0, "Daily allowance reached"],
+      ["Signed in", 1, "Browser session started"],
+      ["Invite created", 9, "Member access · 7 days"],
+      ["Device connected", 2, "Phone paired"],
+      ["Session resumed", 3, "Same host reconnected"],
+      ["Invite accepted", 4, "Membership activated"],
+      ["Account suspended", 5, "Active sessions ended"],
+      ["Invite created", 10, "Member access · 7 days"],
+      ["Host restarted", 6, "Previous task interrupted"],
+    ].map(([action, id, reason], i) => ({
+      key: i,
+      action,
+      id,
+      reason,
+      ago: [1, 4, 8, 12, 36, 61, 85, 110, 130][i],
+    }));
+    let view,
+      filter = "All",
+      query = "",
+      role = "All roles",
+      compact = false,
+      avatars = true,
+      seq = 11,
+      timer;
+    const colors = [18, 207, 265, 154, 43, 320, 180, 90, 225];
+    const styles = new Map();
+    function avatar(id, style = styles.get(id)) {
+      const hue = style?.hue ?? colors[id % 9];
+      id = style?.seed ?? id;
+      let art = "";
+      for (let y = 0; y < 5; y++)
+        for (let x = 0; x < 5; x++)
+          if (
+            (Math.sin((id + 3) * 57 + y * 17 + Math.min(x, 4 - x) * 39) >
+              0.05 ||
+              y === 2) &&
+            !(y === 2 && (x === 1 || x === 3))
+          )
+            art += `<rect x="${x + 1}" y="${y + 1}" width="1" height="1"/>`;
+      return `<svg class="avatar" aria-hidden="true" width="36" height="36" viewBox="0 0 7 7" shape-rendering="crispEdges" style="background:hsl(${hue} 70% 91%);fill:hsl(${hue} 52% 40%)">${art}</svg>`;
+    }
+    const identity = (p) =>
+      `<span class="identity">${avatars ? avatar(p.id) : ""}<span><b>${esc(p.name)}</b><small>${esc(p.email)}</small></span></span>`;
+    const person = (id) =>
+        people.find((p) => p.id === id) ||
+        invites.find((p) => p.id === id) || {
+          id,
+          name: "Former member",
+          email: "Unavailable",
+        },
+      age = (e) => (e.ago ? e.ago + " min ago" : "Just now");
+    function notify(s) {
+      $("#toast").textContent = s;
+      clearTimeout(timer);
+      timer = setTimeout(() => ($("#toast").textContent = ""), 2800);
+    }
+    function popup(title, body, side = false) {
+      modal.className = side ? "side" : "";
+      modal.innerHTML = `<div class="title"><h2>${title}</h2><button class="plain" aria-label="Close" onclick="modal.close()">${icon("close")}</button></div>${body}`;
+      if (!modal.open) modal.showModal();
+      $("#toast").textContent = "";
+      modal.querySelector("button").focus();
+      modal.scrollTop = 0;
+    }
+    function change(id, action, reason) {
+      events.unshift({ key: events.length, id, action, reason, ago: 0 });
+      modal.close();
+      render();
+      ($("nav [aria-current]") || $("nav a")).focus({ preventScroll: true });
+      notify(action);
+    }
+    function details(id) {
+      const p = person(id),
+        suspended = p.status === "Suspended",
+        limited = p.limited && !suspended;
+      popup(
+        "Access details",
+        `${identity(p)}${limited ? '<div class="notice"><b>AI requests paused</b><br>Daily allowance used: 50 of 50. Resets at 00:00 UTC.<button onclick="restoreLimit(' + id + ')">Add 10 requests today</button></div>' : ""}<div class="pair">Role<b>${p.role}</b></div><div class="pair">Account<b>${suspended ? "Suspended" : "Active"}</b></div><div class="pair">AI access<b>${suspended ? "Denied" : limited ? "Limit reached" : "Allowed"}</b></div><div class="pair">Last seen<b>${p.time}</b></div><h3>Recent activity</h3>${
+          events
+            .filter((e) => e.id === id)
+            .slice(0, 4)
+            .map(
+              (e) =>
+                `<div class="pair">${e.action}<small>${age(e)}</small></div>`,
+            )
+            .join("") || "<p>No recent events.</p>"
+        }${id === 8 ? "<p>You cannot suspend your own account.</p>" : `<footer><button class="${suspended ? "" : "warn"}" onclick="confirmStatus(${id})">${suspended ? "Restore" : "Suspend"} access</button></footer>`}`,
+        true,
+      );
+    }
+    function restoreLimit(id) {
+      person(id).limited = false;
+      change(id, "Allowance extended", "10 more requests until midnight UTC");
+      details(id);
+    }
+    function confirmStatus(id) {
+      if (id === 8) return;
+      const p = person(id),
+        restore = p.status === "Suspended";
+      popup(
+        restore ? "Restore access?" : "Suspend access?",
+        `${identity(p)}<p>${restore ? "This member can sign in again. Previous sessions stay closed." : "This ends all sessions. Their data and existing usage limits stay in place."}</p><footer><button onclick="details(${id})">Cancel</button><button class="primary" id="confirm">${restore ? "Restore" : "Suspend"}</button></footer>`,
+      );
+      $("#confirm").onclick = () => {
+        if (!restore) p.before = p.status;
+        p.status = restore ? p.before || "Active" : "Suspended";
+        change(
+          id,
+          restore ? "Access restored" : "Account suspended",
+          restore ? "New sign-in required" : "Active sessions ended",
+        );
+      };
+    }
+    function invite() {
+      popup(
+        "Invite a member",
+        `<form><label>Email address<input required type="email" maxlength="96" placeholder="name@example.test"></label><p>Member access · One use · Expires in 7 days</p><small>Simulation only. Use a fictional email. No message will be sent.</small><footer><button type="button" onclick="modal.close()">Cancel</button><button class="primary">Create invite</button></footer></form>`,
+      );
+      const input = $("dialog input");
+      input.focus();
+      input.oninput = () => input.setCustomValidity("");
+      $("form").onsubmit = (e) => {
+        e.preventDefault();
+        const email = input.value.trim().toLowerCase();
+        if (
+          [...people, ...invites].some(
+            (p) => p.email === email && p.status !== "Revoked",
+          )
+        ) {
+          input.setCustomValidity("Already a member or invited.");
+          input.reportValidity();
+          return;
+        }
+        const p = {
+          id: seq++,
+          email,
+          name: email.split("@")[0],
+          role: "Member",
+          status: "Pending",
+          time: "7 days left",
+        };
+        invites.unshift(p);
+        change(p.id, "Invite created", "Member access · 7 days");
+        invitation(p.id);
+      };
+    }
+    function invitation(id) {
+      const p = invites.find((item) => item.id === id);
+      if (!p)
+        return popup("Former member", "This account is no longer available.");
+      popup(
+        "Invitation",
+        `${identity(p)}<p>${p.status} · ${p.time}</p>${p.status === "Pending" ? `<small>Preview what happens when the recipient joins. No email is sent.</small><footer><button class="warn" onclick="resolveInvite(${id},false)">Revoke</button><button class="primary" onclick="resolveInvite(${id},true)">Simulate acceptance</button></footer>` : ""}`,
+      );
+    }
+    function resolveInvite(id, ok) {
+      const p = person(id);
+      if (p.status !== "Pending") return;
+      p.status = ok ? "Accepted" : "Revoked";
+      p.time = "Just now";
+      if (ok) people.unshift({ ...p, status: "Active" });
+      change(
+        id,
+        ok ? "Invite accepted" : "Invite revoked",
+        ok ? "Membership activated" : "Link invalidated",
+      );
+      if (ok) details(id);
+    }
+    function customize() {
+      popup(
+        "Table display",
+        `<label class="check"><input type="checkbox" id="dense" ${compact ? "checked" : ""}>Compact rows</label><label class="check"><input type="checkbox" id="faces" ${avatars ? "checked" : ""}>Show pixel identities</label><footer><button onclick="modal.close()">Cancel</button><button class="primary" onclick="compact=$('#dense').checked;avatars=$('#faces').checked;modal.close();render()">Apply changes</button></footer>`,
+      );
+    }
+    function choose(f) {
+      filter = f;
+      render();
+      $("[aria-pressed=true]").focus();
+    }
+    function logDetail(i) {
+      const e = events.find((event) => event.key === i);
+      if (!e) return notify("Event unavailable");
+      popup(
+        "Event details",
+        `${identity(person(e.id))}<h3>${e.action}</h3><p>${e.reason}</p><div class="pair">Time<span>${age(e)}</span></div><div class="pair">Source<span>Demo runtime</span></div><footer><button onclick="${people.some((p) => p.id === e.id) ? "details" : "invitation"}(${e.id})">Inspect access ${icon("next")}</button></footer>`,
+        true,
+      );
+    }
+    function matches(p, s) {
+      return (
+        s === "All" ||
+        (s === "Limited" ? p.limited && p.status === "Active" : p.status === s)
+      );
+    }
+    function rows() {
+      const log = view === "Activity",
+        inv = view === "Invites";
+      const list = (log ? events : inv ? invites : people).filter((x) => {
+        const p = log ? person(x.id) : x;
+        return (
+          (filter === "All" ||
+            (log ? x.action === filter : matches(p, filter))) &&
+          (role === "All roles" || role === p.role) &&
+          [p.name, p.email, x.action, x.reason]
+            .join(" ")
+            .toLowerCase()
+            .includes(query.toLowerCase())
+        );
+      });
+      $("#rows").innerHTML =
+        `<div class="row head ${log ? "event" : ""}">${log ? '<span>Person</span><span>Event</span><span class="when">When</span>' : `<span>${inv ? "Recipient" : "Person"}</span><span class="role">Role</span><span>Status</span><span class="last">${inv ? "Validity" : "Last seen"}</span>`}</div>` +
+        list
+          .map((p) =>
+            log
+              ? `<button class="row event" onclick="logDetail(${p.key})">${identity(person(p.id))}<span class="${p.action.includes("denied") ? "warn" : ""}">${p.action}</span><span class="when muted">${age(p)}</span>${icon("next")}</button>`
+              : `<button class="row" onclick="${inv ? "invitation" : "details"}(${p.id})">${identity(p)}<span class="role">${p.role}</span><span class="badge ${matches(p, "Limited") ? "Limited" : p.status}">${matches(p, "Limited") ? "AI limited" : p.status}</span><span class="last muted">${p.time}</span>${icon("next")}</button>`,
+          )
+          .join("") +
+        (!list.length
+          ? '<div class="empty">No matches<button onclick="resetView()">Clear filters</button></div>'
+          : `<footer><small>${list.length} ${log ? "events" : inv ? "invitations" : "people"}</small></footer>`);
+    }
+    function metrics(eventsInWindow = events.filter((e) => e.ago < 180)) {
+      const events = eventsInWindow;
+      const counts = Array.from(
+        { length: 12 },
+        (_, i) =>
+          events.filter((e) => Math.floor(e.ago / 15) === 11 - i).length,
+      );
+      return `<p>Last 3 hours · Simulated events</p><div class="stats">${["All", "AI request denied", "Invite created", "Account suspended"].map((a, i) => `<button onclick="jump('${a}')">${["Events", "AI denials", "Invites", "Suspensions"][i]}<b>${events.filter((e) => !i || e.action === a).length}</b></button>`).join("")}</div><h3>Activity by 15-minute interval</h3><div class="chart">${counts.map((c, i) => `<button title="${c} events" aria-label="${c} events, interval ${i + 1}" class="${i === 11 ? "hot" : ""}" style="height:${(c * 100) / Math.max(1, ...counts)}%" onclick="intervalDetail(${11 - i})"></button>`).join("")}</div><footer><small>3 hours ago</small><small>Now</small></footer><h3>Service checks</h3>${["Local API", "Identity store", "Mock AI provider"].map((t) => `<div class="pair">${t}<span class="badge">Healthy</span></div>`).join("")}<p>Sample readings only. No services are connected.</p>`;
+    }
+    function intervalDetail(n) {
+      popup(
+        `${n * 15}–${n * 15 + 15} minutes ago`,
+        events
+          .map((e, i) =>
+            Math.floor(e.ago / 15) === n
+              ? `<button class="plain" onclick="logDetail(${e.key})">${e.action} · ${esc(person(e.id).name)}</button>`
+              : "",
+          )
+          .join("") || "<p>No events in this interval.</p>",
+      );
+    }
+    let target = "All";
+    function jump(a) {
+      target = a;
+      location.hash = "Activity";
+    }
+    const subjects = [
+      ...people,
+      { id: 10001, name: "Orbit · Agent" },
+      { id: 10002, name: "Field Mac · Device" },
+      { id: 10003, name: "Studio · Workspace" },
+    ];
+    let subject = 0,
+      draft;
+    function editIdentity(id) {
+      subject = id;
+      draft = { seed: id, hue: colors[id % 9], ...styles.get(id) };
+      paintIdentity();
+    }
+    function paintIdentity() {
+      $("#portrait").innerHTML = avatar(subject, draft);
+      document
+        .querySelectorAll(".swatches button")
+        .forEach((b, i) =>
+          b.setAttribute("aria-pressed", colors[i] === draft.hue),
+        );
+    }
+    function studio() {
+      const items = [...people, ...subjects.slice(9)];
+      page.innerHTML += `<p>Choose a pixel identity for a person, agent, device or workspace.</p><div class="studio"><div id="portrait" class="canvas"></div><div><label>Identity<select onchange="editIdentity(+this.value)">${items.map((p) => `<option value="${p.id}" ${subject === p.id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label><h3>Color</h3><div class="swatches">${colors.map((h, i) => `<button aria-label="${["Clay", "Sky", "Iris", "Mint", "Gold", "Rose", "Teal", "Lime", "Indigo"][i]}" style="background:hsl(${h} 62% 54%)" onclick="draft.hue=${h};paintIdentity()"></button>`).join("")}</div><div class="flex"><button onclick="draft.seed++;paintIdentity()">Next pattern</button><button onclick="editIdentity(subject)">Undo</button></div><footer><button class="primary" onclick="styles.set(subject,{...draft});render();notify('Identity saved')">Save identity</button></footer></div></div><h3 style="margin:24px 0 12px">Studio identities</h3><div class="flex" style="flex-wrap:wrap">${items.map((p) => `<button class="plain" title="${esc(p.name)}" aria-label="Edit ${esc(p.name)}" onclick="subject=${p.id};render()">${avatar(p.id)}</button>`).join("")}</div>`;
+      editIdentity(subject);
+    }
+    const samples = [
+      ["Mira Chen", "Atlas", 0, 8, 0, "Denied"],
+      ["Eli Brooks", "Swift", 620, 375, 2, "Complete"],
+      ["Nora Patel", "Atlas", 2180, 1410, 17, "Complete"],
+      ["Theo Kim", "Swift", 0, 2500, 0, "Timeout"],
+      ["Jules Park", "Atlas", 980, 852, 8, "Complete"],
+    ];
+    const traces = samples.slice();
+    let nextSample = 0,
+      traceCount = traces.length;
+    let live = false,
+      tick;
+    function operations() {
+      page.innerHTML += `<div class="pair"><span id="traffic"></span><button id="stream">Start stream</button></div><div id="readings"></div>`;
+      $("#stream").onclick = () => {
+        live = !live;
+        $("#stream").textContent = live ? "Pause" : "Start stream";
+        clearInterval(tick);
+        if (live)
+          tick = setInterval(() => {
+            if (modal.open || document.activeElement.closest(".trace")) return;
+            const pool = samples.filter(
+              (sample, id) =>
+                person(id).status === "Active" &&
+                (sample[5] !== "Denied" || person(id).limited),
+            );
+            if (!pool.length) return;
+            traces.unshift(pool[nextSample++ % pool.length]);
+            traceCount++;
+            if (traces.length > 100) traces.pop();
+            readings();
+          }, 3000);
+      };
+      readings();
+    }
+    function readings() {
+      const sum = (i) => traces.reduce((s, t) => s + t[i], 0);
+      $("#traffic").textContent =
+        `Simulated traffic · ${traces.length} requests`;
+      $("#readings").innerHTML = `<div class="stats">${[
+        ["Tokens", sum(2)],
+        ["Avg. latency", Math.round(sum(3) / traces.length) + " ms"],
+        ["Cost", "$" + (sum(4) / 1000).toFixed(3)],
+        ["Exceptions", traces.filter((t) => t[5] !== "Complete").length],
+      ]
+        .map(
+          ([name, v]) =>
+            `<div style="padding:12px 8px"><small>${name}</small><b>${v}</b></div>`,
+        )
+        .join(
+          "",
+        )}</div><div class="pair"><b>Gateway</b><span class="badge">Healthy</span></div><div class="pair"><b>Swift provider</b><span class="badge Limited">Degraded · timeout</span></div><h3 style="margin-top:22px">Request traces</h3>${traces
+        .slice(0, 20)
+        .map(
+          ([name, model, tokens, ms, cost, state], i) =>
+            `<button class="trace" onclick="trace(${i})"><span>${name}<small>${model}</small></span><span class="${state === "Complete" ? "" : "warn"}">${state}</span><span>${ms} ms<div class="meter"><div style="width:${ms / 25}%"></div></div></span><span class="charge">$${(cost / 1000).toFixed(3)}<small>${tokens} tokens</small></span>${icon("next")}</button>`,
+        )
+        .join("")}`;
+    }
+    function trace(i) {
+      const [name, model, tokens, ms, cost, state] = traces[i];
+      popup(
+        "Trace · " + (traceCount - i),
+        `<h3>${name} / ${model}</h3><p>${state === "Denied" ? "Usage limit reached at admission. No model call." : state === "Timeout" ? "Provider did not respond in time. Check before retrying." : "Response delivered."}</p><div class="pair">Access check<b>8 ms</b></div><div class="pair">Provider<b>${ms - 8} ms</b></div><div class="pair">Usage<b>${tokens} tokens · $${(cost / 1000).toFixed(3)}</b></div><footer><button onclick="details(${subjects.find((p) => p.name === name).id})">Inspect account</button></footer>`,
+        true,
+      );
+    }
+    function customizeModules() {
+      page.innerHTML += `<p>Preview navigation changes before applying them. Hiding a view does not change access.</p><div class="studio"><div id="choices">${modules.map((m) => `<label class="pair">${titles[m] || m}<input type="checkbox" value="${m}" ${enabled.has(m) ? "checked" : ""} ${["People", "Activity", "Modules"].includes(m) ? "disabled" : ""}></label>`).join("")}<footer><button onclick="render()">Discard</button><button class="primary" id="apply">Apply changes</button></footer></div><div class="preview"><small>Navigation preview</small><div id="preview"></div></div></div>`;
+      const selected = () =>
+        [...document.querySelectorAll("#choices input:checked")].map(
+          (b) => b.value,
+        );
+      const preview = () =>
+        ($("#preview").innerHTML = selected()
+          .map((m) => `<div class="flex">${icon(m)}${titles[m] || m}</div>`)
+          .join(""));
+      $("#choices").onchange = preview;
+      preview();
+      $("#apply").onclick = () => {
+        enabled = new Set(selected());
+        render();
+        $("#apply").focus();
+        notify("Navigation updated");
+      };
+    }
+    function render() {
+      clearInterval(tick);
+      live = false;
+      const restoreIdentityFocus =
+        view === "Identity" && page.contains(document.activeElement);
+      const log = view === "Activity",
+        inv = view === "Invites";
+      $("#owner").innerHTML =
+        avatar(8) + "<span>Alex Morgan<br><small>Admin</small></span>";
+      $("#crumb").textContent = titles[view] || view;
+      $("nav").innerHTML = modules
+        .map(
+          (m, i) =>
+            (i === 0
+              ? '<div class="label">Workspace</div>'
+              : i === 2
+                ? '<div class="label">Observability</div>'
+                : "") +
+            (i === 5 ? '<div class="label">Customize</div>' : "") +
+            (enabled.has(m)
+              ? `<a href="#${m}" ${m === view ? 'aria-current="page"' : ""}>${icon(m)}${titles[m] || m}${i === 1 ? `<small class="spacer"></small>${invites.filter((p) => p.status === "Pending").length}` : ""}</a>`
+              : ""),
+        )
+        .join("");
+      page.className = compact ? "compact" : "";
+      page.innerHTML = `<div class="title"><h1>${titles[view] || view}</h1>${view === "People" || inv ? `<button class="primary" onclick="invite()">${icon("plus")} Invite member</button>` : ""}</div>`;
+      if (view === "Identity") {
+        studio();
+        if (restoreIdentityFocus)
+          $(".studio select").focus({ preventScroll: true });
+        return;
+      }
+      if (view === "Modules") return customizeModules();
+      if (view === "Operations") return operations();
+      if (view === "Metrics") {
+        page.innerHTML += metrics();
+        return;
+      }
+      if (!["People", "Activity", "Invites"].includes(view)) return;
+      const options = log
+        ? ["All", ...new Set(events.map((e) => e.action))]
+        : inv
+          ? ["All", "Pending", "Accepted", "Revoked"]
+          : ["All roles", "Member", "Admin"];
+      if (view === "People")
+        page.innerHTML += `<div class="stats">${["All", "Active", "Limited", "Suspended"].map((s, i) => `<button aria-pressed="${s === filter}" class="${i === 2 ? "warn" : ""}" onclick="choose('${s}')">${["All people", "Active", "AI limited", "Suspended"][i]}<b>${people.filter((p) => matches(p, s)).length}</b></button>`).join("")}</div>`;
+      page.innerHTML += `<div class="tools"><label class="search">${icon("search")}<input type="search" aria-label="Search" placeholder="Search ${view.toLowerCase()}" value="${esc(query)}" oninput="query=this.value;rows()"></label><span class="spacer"></span><select aria-label="Filter">${options.map((s) => `<option ${s === (log || inv ? filter : role) ? "selected" : ""}>${s}</option>`).join("")}</select><button aria-label="Table display" onclick="customize()">${icon("view")} Display</button></div><div id="rows"></div>`;
+      $(".tools select").onchange = (e) => {
+        if (log || inv) filter = e.target.value;
+        else role = e.target.value;
+        rows();
+      };
+      rows();
+    }
+    function resetView() {
+      live = false;
+      view = modules.includes(location.hash.slice(1))
+        ? location.hash.slice(1)
+        : "People";
+      role = "All roles";
+      query = "";
+      filter = target;
+      target = "All";
+      modal.close();
+      render();
+    }
+    onhashchange = resetView;
+    $("#reset").onclick = () => location.reload();
+    resetView();
+  </script>
+</html>

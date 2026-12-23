@@ -1,0 +1,293 @@
+.releases {
+  --ink: #202823;
+  --muted: #606a63;
+  --edge: #d9ded8;
+  --accent: #10664d;
+  --wash: #eaf5ee;
+  color-scheme: light;
+  color: var(--ink);
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+.releases * {
+  box-sizing: border-box;
+}
+.releases:not(.standalone) .rel-bar {
+  margin-bottom: 18px;
+  border: none;
+  padding: 0;
+}
+.releases.standalone {
+  max-width: 1010px;
+  padding: 26px clamp(16px, 4vw, 50px) 50px;
+  margin: auto;
+  background: #fafaf8;
+  min-height: 100vh;
+}
+.rel-bar,
+.rel-title,
+.rel-actions,
+.rel-bar > div,
+.rel-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.rel-bar {
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 16px;
+  font-weight: 630;
+}
+.rel-bar svg {
+  color: #c94413;
+}
+.rel-bar span,
+.rel-caption span {
+  color: #9da69e;
+}
+.releases button,
+.releases select,
+.releases input {
+  display: inline-block;
+  font: inherit;
+  font-weight: 520;
+  border-radius: 8px;
+  border: 1px solid #ccd3cd;
+  background: white;
+  color: var(--ink);
+  padding: 8px 13px;
+  cursor: pointer;
+  max-width: 100%;
+  margin: 0;
+  width: auto;
+}
+.releases button:hover {
+  background: #f0f3ef;
+}
+.releases .primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.releases .primary:hover {
+  background: #094532;
+}
+.releases :disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.rel-title {
+  margin: 28px 0 22px;
+  gap: 4px;
+}
+.rel-title h2 {
+  font-size: 34px;
+  line-height: 1.15;
+  margin: 0;
+  letter-spacing: -1.4px;
+}
+.rel-title span,
+.rel-list span,
+.rel-message,
+.rel-control > div {
+  color: var(--muted);
+}
+.rel-title span {
+  font-size: 13px;
+}
+.rel-grid {
+  display: grid;
+  grid-template-columns: minmax(210px, 29%) 1fr;
+  gap: 22px;
+  align-items: start;
+}
+.rel-list {
+  display: grid;
+  gap: 7px;
+}
+.rel-list a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px 13px;
+  border-radius: 11px;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 630;
+  border: 1px solid transparent;
+}
+.rel-list a:hover {
+  background: #f0f2ef;
+}
+.rel-list a[aria-current] {
+  background: var(--wash);
+  color: var(--accent);
+  border-color: #bcd9cb;
+}
+.rel-list span {
+  display: block;
+  font-size: 12px;
+  font-weight: 450;
+  margin-top: 3px;
+}
+.rel-detail {
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  padding: clamp(16px, 3cqw, 30px);
+  min-width: 0;
+  box-shadow: 0 2px 4px #13251704;
+}
+.rel-caption,
+.rel-log span {
+  font:
+    12px/1.6 ui-monospace,
+    monospace;
+  color: var(--muted);
+}
+.releases h3 {
+  font-size: 23px;
+  line-height: 1.25;
+  letter-spacing: -0.6px;
+  margin: 6px 0 22px;
+}
+.rel-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 0 24px;
+  gap: 5px;
+}
+.rel-track > div {
+  display: grid;
+  position: relative;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.rel-track > div:before {
+  content: "";
+  height: 2px;
+  background: var(--edge);
+  position: absolute;
+  left: 32px;
+  right: 0;
+  top: 12px;
+}
+.rel-track > div:last-child:before {
+  display: none;
+}
+.rel-track b {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #f0f2ee;
+}
+.rel-track .complete:before,
+.rel-track .complete b {
+  background: var(--accent);
+  color: white;
+}
+.rel-track .current b {
+  background: var(--wash);
+  border: 1px solid var(--accent);
+}
+.rel-track .current,
+.rel-track .complete,
+.rel-actions b {
+  color: var(--accent);
+  font-weight: 620;
+}
+.rel-control {
+  padding-top: 18px;
+  border-top: 1px solid var(--edge);
+  font-size: 13px;
+}
+.rel-control label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rel-control input {
+  width: 90px;
+}
+.rel-message {
+  margin: 14px 0 20px;
+  min-height: 42px;
+}
+.rel-actions {
+  justify-content: flex-start;
+  min-height: 39px;
+  gap: 8px;
+}
+.rel-log {
+  margin: 28px 0 0;
+}
+.rel-log h3 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+.rel-log > div {
+  display: flex;
+  gap: 18px;
+  padding: 11px 0;
+  border-top: 1px solid var(--edge);
+  font-size: 13px;
+}
+@container (max-width:680px) {
+  .rel-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .rel-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .rel-list a {
+    display: block;
+    font-size: 13px;
+    padding: 10px 7px;
+  }
+  .rel-list span {
+    font-size: 11px;
+  }
+  .rel-title {
+    margin: 18px 0 14px;
+  }
+  .rel-title h2 {
+    font-size: 27px;
+  }
+  .rel-bar {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .rel-bar > div {
+    gap: 6px;
+  }
+  .rel-bar button {
+    padding: 7px 9px;
+  }
+  .rel-track > div {
+    font-size: 11px;
+  }
+  .rel-control {
+    gap: 6px;
+  }
+  .rel-message {
+    min-height: 0;
+  }
+  .rel-list svg {
+    display: block;
+    margin-bottom: 6px;
+  }
+  .rel-detail h3 {
+    font-size: 21px;
+  }
+}

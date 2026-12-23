@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">App Kit</title>
+  <desc id="desc">A TypeScript starter for member access, self-hosted CI and release rehearsals. Five modular blocks form the App Kit mark.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.4" fill="#cecec1"/></pattern>
+    <path id="mark" d="M10 0h8v9h-8zM0 10h9v8H0zm19 0h9v8h-9zm-9 9h8v9h-8zM11 11h6v6h-6z"/>
+    <g id="block" stroke="#252620" stroke-width="3" stroke-linejoin="round">
+      <path fill="currentColor" d="M-110 0 0 60 110 0v66L0 126l-110-60z"/>
+      <path fill="#000" opacity=".15" stroke="none" d="M0 60 110 0v66L0 126z"/>
+      <path d="M0 60v66"/>
+      <path d="M-110 0 0-60 110 0 0 60z"/>
+    </g>
+  </defs>
+  <path fill="#f8f8f1" d="M0 0h1280v640H0z"/>
+  <path fill="url(#dots)" d="M648 0h632v640H648z"/>
+  <g fill="#21231f" font-family="Helvetica Neue,Arial,sans-serif">
+    <use href="#mark" fill="#c94413" transform="translate(82 86) scale(2.3)"/>
+    <text x="74" y="309" font-size="144" font-weight="700" letter-spacing="-9">App Kit</text>
+    <g font-size="35" letter-spacing="-1">
+      <text x="82" y="390">Member access, self-hosted CI</text>
+      <text x="82" y="435">and release rehearsals.</text>
+    </g>
+    <text x="82" y="549" font-size="21" font-weight="600" font-family="Menlo,monospace" fill="#65665e">TypeScript  /  React  /  SQLite</text>
+  </g>
+  <g transform="translate(950 296)">
+    <g fill="#24261f" opacity=".12" transform="translate(0 90)"><path d="M-254-78 0-216 254-78V78L0 216-254 78z"/></g>
+    <g transform="translate(0 -162)">
+      <use href="#block" fill="#c6bbff" color="#a593ed"/>
+      <path transform="matrix(1 .545 -1 .545 0 0)" stroke="#302d42" stroke-width="8" fill="none" d="m-16-18-20 18 20 18m32-36 20 18-20 18M7-28-7 28"/>
+    </g>
+    <g transform="translate(-144 -2)">
+      <use href="#block" fill="#a9e6c6" color="#6aad90"/>
+      <path transform="matrix(1 .545 -1 .545 -14 1)" fill="#154835" d="M-30-30h12v12h36v-12h12v36H18v12H6V6H-6v12h-12V6h-12zm12 12v12h12v-12zm24 0v12h12v-12z" fill-rule="evenodd"/>
+    </g>
+    <g transform="translate(144 -2)">
+      <use href="#block" fill="#ffdf8f" color="#e9b752"/>
+      <path transform="matrix(.9 .49 -.9 .49 24 0)" d="M-31-22-8 0-31 22M0 22h32" fill="none" stroke="#422c13" stroke-width="9"/>
+    </g>
+    <g transform="translate(0 150)">
+      <use href="#block" fill="#fffef6" color="#d7d7cb"/>
+      <path transform="matrix(1 .24 -.54 .78 0 0)" d="m-29 0 20 20 38-43" fill="none" stroke="#24261f" stroke-width="10"/>
+    </g>
+    <g transform="translate(0 -18)">
+      <use href="#block" fill="#ff773e" color="#e74b15"/>
+      <use href="#mark" fill="#fff9e9" transform="matrix(2.4 1.31 -2.4 1.31 0 -36.68)"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "name": "@app-kit/ci",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": "./index.tsx",
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

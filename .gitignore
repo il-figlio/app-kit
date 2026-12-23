@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.data/
+.env*
+*.sqlite*
+.DS_Store
+*.key
+*.p8
+*.p12
+*.pem
+*.mobileprovision
+*.xcarchive/
+DerivedData/
+*.log
